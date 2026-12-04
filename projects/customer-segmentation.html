@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Segmentation Analysis (RFM × Pareto) · Pham Quang Huy</title>
+  <meta name="description" content="Power BI case study: segmenting 17,415 e-commerce customers with RFM and Pareto analysis." />
+  <meta property="og:title" content="Customer Segmentation Analysis: RFM × Pareto" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body data-depth="1">
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo">&lt;<b>QuangHuy</b>.data /&gt;</a>
+      <button class="menu-btn" aria-label="Open menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="#problem"><span class="num">01.</span>Problem</a></li>
+        <li><a href="#dashboard"><span class="num">02.</span>Dashboard</a></li>
+        <li><a href="#approach"><span class="num">03.</span>Approach</a></li>
+        <li><a href="#insights"><span class="num">04.</span>Insights</a></li>
+        <li><a href="#recommendations"><span class="num">05.</span>Actions</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="case">
+    <!-- ========== HERO ========== -->
+    <section class="case-hero">
+      <a class="back reveal" href="../index.html#projects">← Back to projects</a>
+      <p class="hello reveal" style="font-family:var(--mono);color:var(--cyan);margin-bottom:10px">Case study · Power BI</p>
+      <h1 class="reveal">Customer Segmentation Analysis<br /><span class="grad-text">RFM × Pareto</span></h1>
+      <p class="sub reveal">Who are our most valuable customers, who are we about to lose, and where should the next marketing dollar go?
+        A 4-page Power BI report that segments <strong>17,415 customers</strong> and turns each segment into an action.</p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-pbi" target="_blank" rel="noopener" href="https://app.powerbi.com/view?r=eyJrIjoiNjc4MjU1MzEtNTk4Yy00OGQ5LWFiY2ItNmM2YmY2MzI2NWJiIiwidCI6IjM3MGZiM2I4LTMzMDYtNDg5MC05MDYzLWNjMDhiZTc4ODI1NyIsImMiOjEwfQ%3D%3D">▶ Open live dashboard</a>
+        <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://github.com/phamquanghuy-data12/customer-segmentation-rfm-pareto">View code on GitHub</a>
+      </div>
+      <div class="meta-grid">
+        <div class="card meta reveal"><div class="k">Role</div><div class="v">Data Analyst (end-to-end)</div></div>
+        <div class="card meta reveal"><div class="k">Tools</div><div class="v">Power BI · DAX · Power Query · Python</div></div>
+        <div class="card meta reveal"><div class="k">Data</div><div class="v">51,290 order lines · 2020–2023 · 164 countries</div></div>
+        <div class="card meta reveal"><div class="k">Methods</div><div class="v">RFM scoring · Pareto 80/20</div></div>
+      </div>
+    </section>
+
+    <!-- ========== PROBLEM ========== -->
+    <section id="problem">
+      <h2 class="reveal"><span class="num">01.</span>Business problem</h2>
+      <p class="reveal">A global e-commerce retailer of personal-care and home products generated <strong>$6.5M in sales from 17,415 customers</strong>
+        between 2020 and 2023, yet ran the same campaigns for everyone. Marketing could not say who was worth retaining,
+        who was drifting away, or what each group needed. The report had to answer three questions:</p>
+      <div class="q-grid">
+        <div class="card q reveal"><span class="n">Q1</span><h4>Where is revenue concentrated?</h4><p>Retention budget should follow value, not headcount.</p></div>
+        <div class="card q reveal"><span class="n">Q2</span><h4>Which valuable customers are lapsing?</h4><p>Winning back a big spender is cheaper than acquiring a new one.</p></div>
+        <div class="card q reveal"><span class="n">Q3</span><h4>Who are they, where, and what do they buy?</h4><p>Campaigns need a persona, a market and a product, not just a list.</p></div>
+      </div>
+    </section>
+
+    <!-- ========== DASHBOARD ========== -->
+    <section id="dashboard">
+      <h2 class="reveal"><span class="num">02.</span>Interactive dashboard</h2>
+      <div class="card embed reveal">
+        <div class="frame">
+          <iframe title="Customer Segmentation Analysis" allowfullscreen
+            src="https://app.powerbi.com/view?r=eyJrIjoiNjc4MjU1MzEtNTk4Yy00OGQ5LWFiY2ItNmM2YmY2MzI2NWJiIiwidCI6IjM3MGZiM2I4LTMzMDYtNDg5MC05MDYzLWNjMDhiZTc4ODI1NyIsImMiOjEwfQ%3D%3D"></iframe>
+        </div>
+      </div>
+      <p class="embed-note">Fully interactive: use the filters (Year/Month, Country, Segment) and the page navigator. Best viewed on desktop or
+        <a style="color:var(--cyan)" target="_blank" rel="noopener" href="https://app.powerbi.com/view?r=eyJrIjoiNjc4MjU1MzEtNTk4Yy00OGQ5LWFiY2ItNmM2YmY2MzI2NWJiIiwidCI6IjM3MGZiM2I4LTMzMDYtNDg5MC05MDYzLWNjMDhiZTc4ODI1NyIsImMiOjEwfQ%3D%3D">full screen ↗</a></p>
+      <div class="pages">
+        <div class="card page-card reveal"><span class="n">PAGE 1</span><h4>Overview</h4><p>KPI cards with MoM/YoY, Pareto by segment, segment treemap, segment playbook.</p></div>
+        <div class="card page-card reveal"><span class="n">PAGE 2</span><h4>Customer Profile</h4><p>Segment × demographic breakdown (switchable dimension), customer-level RFM table.</p></div>
+        <div class="card page-card reveal"><span class="n">PAGE 3</span><h4>Geographic</h4><p>Azure Map drill Market → City, Market × Segment matrix (switchable measure).</p></div>
+        <div class="card page-card reveal"><span class="n">PAGE 4</span><h4>Products</h4><p>Decomposition tree Category → Product, Product × Segment matrix.</p></div>
+      </div>
+    </section>
+
+    <!-- ========== APPROACH ========== -->
+    <section id="approach">
+      <h2 class="reveal"><span class="num">03.</span>Approach</h2>
+      <div class="steps">
+        <div class="card step reveal">
+          <h4>Data preparation &amp; quality checks</h4>
+          <p>Loaded 4 CSV files and the segment-mapping workbook with Power Query into a <strong>star schema</strong>
+            (fact_EcomSales + Customer, Product, Region and Date dimensions). Profiled the data: 4 orphan keys from malformed codes,
+            124 customers with missing gender, 9 duplicate lines and 21.5% loss-making lines (kept as a real business signal).</p>
+        </div>
+        <div class="card step reveal">
+          <h4>RFM table in DAX</h4>
+          <p>One row per customer with Recency (days since last order), Frequency (distinct orders) and Monetary (total sales).</p>
+<pre class="code"><span class="fn">RFM</span> = <span class="kw">SUMMARIZE</span>(
+    fact_EcomSales, fact_EcomSales[CustomerID],
+    <span class="st">"R"</span>, <span class="kw">DATEDIFF</span>(<span class="kw">MAX</span>(fact_EcomSales[OrderDate]), <span class="kw">TODAY</span>(), DAY),
+    <span class="st">"F"</span>, <span class="kw">DISTINCTCOUNT</span>(fact_EcomSales[OrderID]),
+    <span class="st">"M"</span>, <span class="kw">SUM</span>(fact_EcomSales[Sales]),
+    <span class="st">"Profit"</span>, <span class="kw">SUM</span>(fact_EcomSales[Profit])
+)</pre>
+        </div>
+        <div class="card step reveal">
+          <h4>Quintile scoring and a fix for skewed Frequency</h4>
+          <p>R and M are scored 1–5 with <code>PERCENTILE.EXC</code> (R reversed). Because <strong>68.8% of customers ordered once</strong>,
+            plain quintiles on F collapse into one bucket, so F is scored on the quintiles of its <em>distinct values</em>.
+            <code>RFM_SCORE = 100·R + 10·F + M</code> is then mapped to 11 segments from a maintainable Excel lookup.</p>
+        </div>
+        <div class="card step reveal">
+          <h4>Pareto measure that respects every filter</h4>
+<pre class="code"><span class="fn">Pareto</span> =
+<span class="kw">VAR</span> sum_ = <span class="kw">SUM</span>(RFM[M])
+<span class="kw">VAR</span> cum_sum = <span class="kw">SUMX</span>(<span class="kw">FILTER</span>(
+        <span class="kw">SUMMARIZE</span>(<span class="kw">ALLSELECTED</span>(RFM), RFM_Segment[Segment], <span class="st">"Amount"</span>, <span class="kw">SUM</span>(RFM[M])),
+        [Amount] &gt;= sum_), [Amount])
+<span class="kw">VAR</span> total_sum = <span class="kw">CALCULATE</span>(<span class="kw">SUM</span>(RFM[M]), <span class="kw">ALLSELECTED</span>(RFM))
+<span class="kw">RETURN</span> cum_sum / total_sum</pre>
+        </div>
+        <div class="card step reveal">
+          <h4>UX &amp; validation</h4>
+          <p>Field parameters to switch dimension and measure, dynamic titles, MoM/YoY cards with ▲▼ indicators and drill paths.
+            The full RFM logic was re-implemented in <strong>Python (pandas)</strong> to validate segment counts independently.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== INSIGHTS ========== -->
+    <section id="insights">
+      <h2 class="reveal"><span class="num">04.</span>Key insights</h2>
+
+      <div class="card insight reveal">
+        <div class="txt">
+          <span class="tag">INSIGHT 01 · CONCENTRATION</span>
+          <h3>Two segments carry 80% of revenue</h3>
+          <div class="big-num grad-text">51.5% → 80%</div>
+          <p style="margin-top:12px"><strong>Promising</strong> and <strong>Cannot Lose Them</strong> make up 51.5% of customers but 80.0% of sales and 78.6% of profit.
+            At customer level the curve is flatter than 80/20: the top 20% of customers bring 65.5% of sales.</p>
+        </div>
+        <img data-zoom src="https://cdn.jsdelivr.net/gh/phamquanghuy-data12/customer-segmentation-rfm-pareto@main/images/pareto_segments.svg" alt="Sales share by RFM segment with cumulative percentage" />
+      </div>
+
+      <div class="card insight rev reveal">
+        <div class="txt">
+          <span class="tag">INSIGHT 02 · CHURN RISK</span>
+          <h3>$1.6M sits in a lapsing segment</h3>
+          <p><strong>Cannot Lose Them</strong>: 2,822 customers, $1.61M (24.7%) of sales and an 18.3% margin, but their last order was on average
+            <strong>~980 days</strong> before the end of the data, versus ~210 days for Promising. This is the largest recoverable revenue pool.</p>
+          <ul>
+            <li>New Customers: 17.1% of the base, only 2.2% of revenue ($47 avg. spend).</li>
+            <li>Champions + Loyal: just 102 customers (0.6%).</li>
+          </ul>
+        </div>
+        <img data-zoom src="https://cdn.jsdelivr.net/gh/phamquanghuy-data12/customer-segmentation-rfm-pareto@main/images/customer_vs_sales_share.svg" alt="Customer share versus revenue share by segment" />
+      </div>
+
+      <div class="card insight reveal">
+        <div class="txt">
+          <span class="tag">INSIGHT 03 · RETENTION</span>
+          <h3>Acquisition works, repeat purchase doesn't</h3>
+          <div class="big-num grad-text">68.8%</div>
+          <p style="margin-top:12px">of customers ordered only once in four years, while active customers grew every year (4.2K → 7.6K).
+            The gap is turning a first order into a second one, not traffic.</p>
+        </div>
+        <img data-zoom src="https://cdn.jsdelivr.net/gh/phamquanghuy-data12/customer-segmentation-rfm-pareto@main/images/frequency_distribution.svg" alt="Distribution of orders per customer" />
+      </div>
+
+      <div class="card insight rev reveal">
+        <div class="txt">
+          <span class="tag">INSIGHT 04 · PROFITABILITY</span>
+          <h3>Growth is being bought with discounts</h3>
+          <p>2023 sales grew <strong>+23.8%</strong> while profit fell <strong>−12.2%</strong>; margin dropped from 18.0% to 12.8%.
+            Discounted order lines generate 45% of sales but a <strong>net loss of −$70K</strong>, while full-price lines earn a 31.7% margin.</p>
+          <ul><li>Body care is ~50% of sales in every segment and demographics barely differ, so personalise on <strong>behaviour</strong>, not demographics.</li></ul>
+        </div>
+        <img data-zoom src="https://cdn.jsdelivr.net/gh/phamquanghuy-data12/customer-segmentation-rfm-pareto@main/images/margin_trend.svg" alt="Profit margin by year" />
+      </div>
+    </section>
+
+    <!-- ========== RECOMMENDATIONS ========== -->
+    <section id="recommendations">
+      <h2 class="reveal"><span class="num">05.</span>Recommendations</h2>
+      <div class="card table-wrap reveal">
+        <table class="rec">
+          <thead><tr><th>Priority</th><th>Segment / area</th><th>Action</th><th>KPI</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill p1">P1</span></td><td><strong>Cannot Lose Them</strong><br />2.8K customers · $1.6M</td><td>Personal win-back: account-manager outreach for Corporate buyers, offer on their last-bought category, new-product preview.</td><td>Reactivation rate, recovered revenue</td></tr>
+            <tr><td><span class="pill p2">P2</span></td><td><strong>Promising</strong><br />6.2K customers · 55% of sales</td><td>Second-order programme: loyalty points unlocked after order #2, replenishment reminders for body-care products.</td><td>Repeat rate, % moving to Loyal</td></tr>
+            <tr><td><span class="pill p2">P2</span></td><td><strong>New Customers</strong><br />3.0K customers</td><td>30-day onboarding journey and bundles to lift the $47 first basket.</td><td>2nd order within 90 days, AOV</td></tr>
+            <tr><td><span class="pill p3">P3</span></td><td><strong>Champions + Loyal</strong><br />102 customers</td><td>VIP tier, early access and referral rewards. Protect them, don't discount them.</td><td>Retention, referrals</td></tr>
+            <tr><td><span class="pill p3">P3</span></td><td><strong>Discount policy</strong></td><td>Cap discounts on loss-making lines; replace blanket discounts with the segment offers above.</td><td>Margin %, profit per order</td></tr>
+            <tr><td><span class="pill p4">P4</span></td><td><strong>Lost / Hibernating</strong><br />3.3K · 2.6% of sales</td><td>Low-cost automated email only; exclude from paid campaigns.</td><td>Cost per reactivation</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="card cta-band reveal">
+        <h3>Want to see how it's built?</h3>
+        <p>DAX measures, Power Query code, the .pbix file and a Python validation script are all on GitHub.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://github.com/phamquanghuy-data12/customer-segmentation-rfm-pareto">View repository →</a>
+          <a class="btn btn-ghost" href="../index.html#projects">More projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" role="dialog" aria-label="Chart preview"><img alt="" /></div>
+
+  <footer>
+    Designed &amp; built by Pham Quang Huy · © <span id="year"></span><br />
+    <a href="../index.html">Home</a>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
