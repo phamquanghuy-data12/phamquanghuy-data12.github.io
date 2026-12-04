@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pham Quang Huy · Data Analyst Portfolio</title>
+  <meta name="description" content="Pham Quang Huy — Data Analyst & Power BI Developer. I turn raw data into dashboards and decisions." />
+  <meta property="og:title" content="Pham Quang Huy · Data Analyst Portfolio" />
+  <meta property="og:description" content="Power BI dashboards, customer analytics and data storytelling." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!-- Google Analytics 4 (optional): replace G-XXXXXXXXXX with your Measurement ID and uncomment
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+  -->
+</head>
+<body>
+  <!-- Animated background layers -->
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="logo">&lt;<b>QuangHuy</b>.data /&gt;</a>
+      <button class="menu-btn" aria-label="Open menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="#about"><span class="num">01.</span>About</a></li>
+        <li><a href="#skills"><span class="num">02.</span>Skills</a></li>
+        <li><a href="#projects"><span class="num">03.</span>Projects</a></li>
+        <li><a href="#experience"><span class="num">04.</span>Experience</a></li>
+        <li><a href="#contact"><span class="num">05.</span>Contact</a></li>
+        <li><a class="btn btn-ghost" style="padding:8px 16px" data-link="resume" href="#">Resume</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Side rails -->
+  <div class="rail left">
+    <a data-link="github" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.770 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.350.5 12 .5Z"/></svg></a>
+    <a data-link="linkedin" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+    <a data-link="email" href="#" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+  </div>
+  <div class="rail right"><a data-link="email" href="#"><span data-email-text></span></a></div>
+
+  <main id="top">
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+      <p class="hello reveal">Hi there 👋, my name is</p>
+      <h1 class="reveal"><span class="grad-text">Pham Quang Huy.</span></h1>
+      <h2 class="reveal">I'm a <span class="typed" data-words='["Data Analyst.","Power BI Developer.","Data Storyteller.","Decision Enabler."]'></span></h2>
+      <p class="lead reveal">
+        I turn messy business data into <strong>clean models, interactive Power BI dashboards and clear recommendations</strong>
+        that teams actually act on. From stakeholder requirements and data mapping to DAX and storytelling,
+        I own the full analytics journey.
+      </p>
+      <div class="hero-actions reveal">
+        <a href="#projects" class="btn btn-primary">View my work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a data-link="github" href="#" class="btn btn-ghost">GitHub</a>
+        <a data-link="resume" href="#" class="btn btn-ghost">Download Resume</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat"><div class="v grad-text" data-count="17415">0</div><div class="l">customers segmented</div></div>
+        <div class="stat"><div class="v grad-text" data-count="51290">0</div><div class="l">order lines modelled</div></div>
+        <div class="stat"><div class="v grad-text" data-count="11">0</div><div class="l">RFM segments with a playbook</div></div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"></div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about">
+      <h2 class="section-title reveal"><span class="num">01.</span>About Me</h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm a <strong>Data Analyst</strong> working at an IT services company in Vietnam, where I deliver
+            BI solutions for enterprise clients. My current work is on a <strong>life-insurance</strong> engagement:
+            translating stakeholder logic into requirements, mapping source data, building Power BI dashboards and
+            maintaining the data dictionary that keeps everyone aligned.
+          </p>
+          <p>
+            I care about the <em>"so what"</em> behind every chart. A dashboard is only done when it answers a
+            business question and points to an action, which is why each project here follows the same path:
+            <strong>problem → data → model → insight → recommendation</strong>.
+          </p>
+          <p>Things I'm focused on right now:</p>
+          <ul class="focus-list">
+            <li>Power BI &amp; advanced DAX</li>
+            <li>Customer analytics (RFM, Cohort)</li>
+            <li>Data modelling (star schema)</li>
+            <li>Requirement &amp; data mapping</li>
+            <li>SQL for analytics</li>
+            <li>Data storytelling</li>
+          </ul>
+        </div>
+        <div class="avatar-wrap reveal">
+          <div class="avatar">
+            <!-- Replace with your photo: <img src="assets/img/avatar.jpg" alt="Pham Quang Huy" /> -->
+            <span class="initials grad-text">QH</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section id="skills">
+      <h2 class="section-title reveal"><span class="num">02.</span>Toolkit</h2>
+      <div class="skills-grid">
+        <div class="card skill-card reveal">
+          <h3><span class="ic">📊</span>BI &amp; Visualisation</h3>
+          <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query (M)</span><span class="chip">Field Parameters</span><span class="chip">Looker Studio</span><span class="chip">Excel</span></div>
+        </div>
+        <div class="card skill-card reveal">
+          <h3><span class="ic">🗄️</span>Data &amp; Modelling</h3>
+          <div class="chips"><span class="chip v">SQL</span><span class="chip v">Star Schema</span><span class="chip v">Data Mapping</span><span class="chip v">Data Dictionary</span><span class="chip v">Data Quality</span></div>
+        </div>
+        <div class="card skill-card reveal">
+          <h3><span class="ic">🐍</span>Analysis</h3>
+          <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">matplotlib</span><span class="chip">RFM</span><span class="chip">Pareto</span><span class="chip">Cohort</span></div>
+        </div>
+        <div class="card skill-card reveal">
+          <h3><span class="ic">🤝</span>Business</h3>
+          <div class="chips"><span class="chip v">Requirement Gathering</span><span class="chip v">Stakeholder Management</span><span class="chip v">Storytelling</span><span class="chip v">Git / GitHub</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section id="projects">
+      <h2 class="section-title reveal"><span class="num">03.</span>Featured Projects</h2>
+
+      <article class="card project reveal">
+        <a class="project-media" href="projects/customer-segmentation.html">
+          <img src="https://cdn.jsdelivr.net/gh/phamquanghuy-data12/customer-segmentation-rfm-pareto@main/images/pareto_segments.svg" alt="Pareto chart: two RFM segments drive 80% of revenue" />
+          <span class="badge">● Power BI · Live</span>
+        </a>
+        <div class="project-body">
+          <span class="over">Customer Analytics · E-commerce</span>
+          <h3>Customer Segmentation Analysis: RFM × Pareto</h3>
+          <p>Segmented 17,415 customers into 11 RFM groups and used Pareto analysis to find where revenue concentrates
+            and which high-value customers are slipping away, then turned each segment into a marketing action.</p>
+          <div class="kpis">
+            <div class="kpi"><div class="v grad-text">80%</div><div class="l">of sales from 2 segments</div></div>
+            <div class="kpi"><div class="v grad-text">$1.6M</div><div class="l">revenue at risk identified</div></div>
+            <div class="kpi"><div class="v grad-text">4</div><div class="l">interactive report pages</div></div>
+          </div>
+          <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip v">RFM</span><span class="chip v">Pareto</span><span class="chip v">Python</span></div>
+          <div class="project-links">
+            <a class="btn btn-primary" href="projects/customer-segmentation.html">Case study →</a>
+            <a class="btn btn-pbi" target="_blank" rel="noopener" href="https://app.powerbi.com/view?r=eyJrIjoiNjc4MjU1MzEtNTk4Yy00OGQ5LWFiY2ItNmM2YmY2MzI2NWJiIiwidCI6IjM3MGZiM2I4LTMzMDYtNDg5MC05MDYzLWNjMDhiZTc4ODI1NyIsImMiOjEwfQ%3D%3D">Live dashboard</a>
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://github.com/phamquanghuy-data12/customer-segmentation-rfm-pareto">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="card coming reveal">
+        <h3>🚧 More projects on the way</h3>
+        <p>Cohort retention, sales performance and SQL case studies are being documented.</p>
+      </div>
+    </section>
+
+    <!-- ========== EXPERIENCE ========== -->
+    <section id="experience">
+      <h2 class="section-title reveal"><span class="num">04.</span>Experience</h2>
+      <div class="timeline">
+        <div class="card tl-item reveal">
+          <span class="when">Jul 2026 — Present</span>
+          <h3>Data Analyst · IT Services Company <span style="color:var(--text-3);font-weight:500">(Life-insurance client)</span></h3>
+          <ul>
+            <li>Gather business logic from stakeholders and translate it into report requirements and KPI definitions.</li>
+            <li>Map source data to reporting models and maintain the project data dictionary.</li>
+            <li>Build and take over Power BI dashboards for operations and new-business teams.</li>
+          </ul>
+        </div>
+        <div class="card tl-item reveal">
+          <span class="when">Personal projects</span>
+          <h3>Power BI &amp; Customer Analytics Portfolio</h3>
+          <ul>
+            <li>End-to-end projects from raw CSV to published, interactive Power BI reports.</li>
+            <li>Every project documented on GitHub with DAX, Power Query and a Python validation of the logic.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="contact">
+      <h2 class="section-title reveal"><span class="num">05.</span>What's next?</h2>
+      <h2 class="big reveal"><span class="grad-text">Let's work together</span></h2>
+      <p class="reveal">I'm open to Data Analyst / Power BI Developer opportunities and freelance BI work.
+        Whether you have a role, a project or just a question about your data, my inbox is open.</p>
+      <div class="hero-actions reveal">
+        <a data-link="email" href="#" class="btn btn-primary">Say hello ✉</a>
+        <a data-link="linkedin" href="#" class="btn btn-ghost">LinkedIn</a>
+        <a data-link="github" href="#" class="btn btn-ghost">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Designed &amp; built by Pham Quang Huy · © <span id="year"></span><br />
+    <a href="https://github.com/phamquanghuy-data12/phamquanghuy-data12.github.io" target="_blank" rel="noopener">View source on GitHub</a>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
